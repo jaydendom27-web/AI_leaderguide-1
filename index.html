@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>외부 이슈 브리핑 체험</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap');
+
+:root{
+  --navy:#003087;
+  --navy-soft:#EEF4FC;
+  --ink:#0F172A;
+  --text:#334155;
+  --sub:#64748B;
+  --line:#E5E9F0;
+  --soft:#F8FAFC;
+  --ok:#16A34A;
+  --warn-bg:#FFF7E8;
+  --warn-line:#F9E3B2;
+  --warn-ink:#92400E;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Noto Sans KR','Malgun Gothic',sans-serif;
+  background:#fff;
+  color:var(--text);
+  font-size:15px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* NAV */
+.nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-in{
+  max-width:860px;margin:0 auto;
+  padding:0 24px;height:54px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.brand{font-size:14px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.brand::before{
+  content:'';display:inline-block;width:6px;height:6px;
+  background:var(--navy);border-radius:50%;
+  margin-right:8px;vertical-align:middle;
+}
+.nav-btns{display:flex;gap:2px}
+.nav-btn{
+  background:none;border:none;
+  padding:7px 12px;font-size:13px;font-weight:600;
+  color:var(--sub);cursor:pointer;border-radius:6px;
+  font-family:inherit;transition:all .15s;
+}
+.nav-btn:hover{color:var(--navy);background:var(--navy-soft)}
+
+/* WRAP */
+.wrap{max-width:860px;margin:0 auto;padding:0 24px}
+
+/* HERO */
+.hero{padding:72px 0 48px;border-bottom:1px solid var(--line)}
+.kit-series{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:10.5px;font-weight:800;letter-spacing:.12em;
+  color:var(--sub);margin-bottom:14px;
+  padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:#fff;
+}
+.kit-series::before{content:'';width:5px;height:5px;background:var(--navy);border-radius:50%;display:inline-block}
+.hero-tag{
+  display:inline-block;
+  font-size:11px;font-weight:800;letter-spacing:.14em;
+  color:var(--navy);margin-bottom:18px;
+}
+.hero h1{
+  font-size:34px;font-weight:900;color:var(--ink);
+  line-height:1.25;letter-spacing:-.03em;margin-bottom:14px;
+}
+.hero p{
+  font-size:16px;color:var(--sub);
+  margin-bottom:24px;max-width:640px;
+}
+.hero p b{color:var(--ink);font-weight:700}
+
+/* HERO META */
+.hero-meta{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  margin-bottom:28px;
+  border:1px solid var(--line);border-radius:12px;
+  overflow:hidden;background:var(--soft);
+}
+.hm{padding:14px 16px;border-right:1px solid var(--line)}
+.hm:last-child{border-right:none}
+.hm-lbl{font-size:10.5px;font-weight:800;letter-spacing:.1em;color:var(--navy);margin-bottom:6px}
+.hm-val{font-size:13px;font-weight:600;color:var(--ink);line-height:1.45}
+
+/* STEP OVERVIEW */
+.overview{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  border:1px solid var(--line);border-radius:12px;
+  overflow:hidden;background:var(--soft);
+}
+.ov{
+  padding:14px 16px;text-align:left;
+  border-right:1px solid var(--line);
+  text-decoration:none;color:inherit;
+  transition:background .15s;
+}
+.ov:last-child{border-right:none}
+.ov:hover{background:#fff}
+.ov-num{font-size:11px;font-weight:800;color:var(--navy);margin-bottom:4px;letter-spacing:.04em}
+.ov-nm{font-size:12.5px;font-weight:600;color:var(--ink);line-height:1.3}
+
+/* SECTION */
+section{padding:64px 0;border-bottom:1px solid var(--line);scroll-margin-top:54px}
+section:last-of-type{border-bottom:none}
+.sec-tag{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--navy);margin-bottom:8px}
+.sec-title{font-size:26px;font-weight:800;color:var(--ink);letter-spacing:-.02em;margin-bottom:10px}
+.sec-desc{font-size:15px;color:var(--sub);margin-bottom:28px}
+.sec-desc b{color:var(--ink);font-weight:700}
+
+/* SCENARIO SECTION */
+.scene-main{margin-bottom:12px}
+.scene-featured{
+  border:1.5px solid #C9D7ED;border-radius:12px;
+  background:linear-gradient(135deg,#FAFCFF 0%,#EEF4FC 100%);
+  padding:22px 24px 20px;margin-bottom:14px;
+}
+.scene-meta{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.scene-badge{
+  display:inline-block;
+  font-size:10px;font-weight:800;letter-spacing:.1em;
+  padding:3px 9px;border-radius:999px;
+  text-transform:uppercase;
+  background:var(--navy);color:#fff;
+}
+.scene-src{
+  font-size:11.5px;font-weight:600;color:var(--sub);
+  padding-left:8px;border-left:1px solid var(--line);
+}
+.scene-title{
+  font-size:18px;font-weight:800;color:var(--ink);
+  line-height:1.35;letter-spacing:-.01em;margin-bottom:10px;
+}
+.scene-sum{font-size:13.5px;color:var(--text);line-height:1.65;max-width:640px}
+
+/* SCENE WHY */
+.scene-why{
+  margin-bottom:18px;padding:16px 20px;
+  border:1px solid var(--line);border-left:3px solid var(--navy);
+  border-radius:8px;background:#fff;
+}
+.scene-why-lbl{font-size:10.5px;font-weight:800;letter-spacing:.1em;color:var(--navy);margin-bottom:6px}
+.scene-why-txt{font-size:13.5px;color:var(--text);line-height:1.65}
+.scene-why-txt b{color:var(--ink);font-weight:800}
+
+.samples-main{margin-bottom:12px}
+.samples-label{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:11px;font-weight:800;letter-spacing:.12em;
+  color:var(--navy);margin-bottom:12px;
+  padding:4px 11px;border:1px solid #D5E1F4;border-radius:999px;
+  background:var(--navy-soft);text-transform:uppercase;
+}
+.samples-label::before{content:'';width:5px;height:5px;background:var(--navy);border-radius:50%;display:inline-block}
+.samples-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:12px;margin-bottom:18px;
+}
+.sample-card{
+  border:1px solid var(--line);border-radius:12px;
+  padding:18px 18px 16px;background:#fff;
+  display:flex;flex-direction:column;
+}
+.sample-card.featured{
+  border:1.5px solid #C9D7ED;
+  background:linear-gradient(135deg,#FAFCFF 0%,#EEF4FC 100%);
+  padding:22px 24px 20px;
+}
+.sample-card.featured .sample-title{font-size:16px;line-height:1.4;margin-bottom:10px}
+.sample-card.featured .sample-sum{font-size:13px;color:var(--text);margin-bottom:14px;max-width:640px}
+.sample-meta{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.sample-badge{
+  display:inline-block;
+  font-size:10px;font-weight:800;letter-spacing:.1em;
+  padding:3px 9px;border-radius:999px;
+  background:var(--navy-soft);color:var(--navy);border:1px solid #D5E1F4;
+  text-transform:uppercase;
+}
+.sample-badge.badge-main{background:var(--navy);color:#fff;border-color:var(--navy)}
+.sample-src{font-size:11.5px;font-weight:600;color:var(--sub);padding-left:8px;border-left:1px solid var(--line)}
+.sample-title{
+  font-size:14px;font-weight:800;color:var(--ink);
+  line-height:1.45;letter-spacing:-.01em;margin-bottom:8px;
+  word-break:keep-all;
+}
+.sample-sum{
+  font-size:12.5px;color:var(--sub);line-height:1.6;
+  margin-bottom:12px;
+}
+.sample-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px;align-content:flex-start}
+.sample-card.featured .tag{background:#fff}
+.tag{
+  font-size:11px;font-weight:600;color:var(--text);
+  background:var(--soft);border:1px solid var(--line);
+  padding:3px 8px;border-radius:6px;
+}
+.sample-link{
+  display:inline-block;align-self:flex-start;margin-top:auto;
+  font-size:12px;font-weight:700;
+  padding:7px 13px;border-radius:8px;
+  background:var(--soft);color:var(--navy);
+  border:1px solid var(--line);
+  text-decoration:none;transition:all .15s;
+}
+.sample-link:hover{background:var(--navy-soft);border-color:#C9D7ED}
+.sample-card.featured .sample-link{background:var(--navy);color:#fff;border-color:var(--navy)}
+.sample-card.featured .sample-link:hover{background:#002070}
+.scene-bridge{
+  padding:14px 18px;background:var(--navy-soft);
+  border-radius:10px;font-size:13.5px;
+  color:var(--navy);font-weight:700;text-align:center;
+}
+.scene-bridge::before{content:'↓ ';opacity:.6}
+
+/* STEP CARDS */
+.steps{display:flex;flex-direction:column;gap:16px}
+.step{
+  border:1px solid var(--line);border-radius:14px;
+  padding:28px 30px;background:#fff;
+  transition:border-color .2s,box-shadow .2s;
+  scroll-margin-top:72px;
+}
+.step:hover{border-color:#CBD5E1}
+.step-head{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.step-num{font-size:12px;font-weight:800;color:var(--navy);letter-spacing:.08em}
+.step-tool{
+  font-size:10px;font-weight:800;letter-spacing:.08em;
+  background:var(--navy-soft);color:var(--navy);
+  border:1px solid #D5E1F4;padding:3px 8px;border-radius:999px;
+}
+.step-time{margin-left:auto;font-size:12px;color:var(--sub);font-weight:500}
+.step-title{font-size:20px;font-weight:800;color:var(--ink);letter-spacing:-.02em;margin-bottom:10px}
+.step-desc{font-size:15px;color:var(--text);line-height:1.7;margin-bottom:18px}
+.step-desc b{color:var(--ink);font-weight:700}
+
+.points{display:flex;flex-direction:column;gap:7px;margin-bottom:18px}
+.pt{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--text);line-height:1.6}
+.pt::before{
+  content:'';flex-shrink:0;
+  width:5px;height:5px;background:var(--navy);
+  border-radius:50%;margin-top:9px;
+}
+
+.step-hint{
+  font-size:13px;color:var(--navy);
+  background:var(--navy-soft);border-radius:8px;
+  padding:11px 14px;margin-bottom:18px;
+  line-height:1.55;
+}
+.step-hint::before{
+  content:'TIP';display:inline-block;
+  font-size:10px;font-weight:800;letter-spacing:.08em;
+  background:var(--navy);color:#fff;
+  padding:2px 7px;border-radius:4px;margin-right:8px;
+  vertical-align:1px;
+}
+
+/* PROMPT TOGGLE */
+.p-toggle{
+  background:#fff;border:1px solid var(--line);
+  padding:9px 16px;font-size:13px;font-weight:600;
+  color:var(--navy);cursor:pointer;border-radius:7px;
+  font-family:inherit;transition:all .15s;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.p-toggle:hover{background:var(--navy-soft);border-color:var(--navy-soft)}
+.p-toggle .arr{font-size:9px;transition:transform .2s;opacity:.7}
+.p-toggle.open .arr{transform:rotate(180deg)}
+
+.prompt{
+  margin-top:16px;
+  border:1px solid var(--line);border-radius:10px;
+  overflow:hidden;background:var(--soft);
+  display:none;
+}
+.prompt.open{display:block}
+.p-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 16px;border-bottom:1px solid var(--line);background:#fff;
+}
+.p-label{font-size:12px;font-weight:700;color:var(--navy)}
+.copy{
+  background:var(--navy);color:#fff;border:none;
+  padding:6px 14px;font-size:12px;font-weight:700;
+  border-radius:6px;cursor:pointer;font-family:inherit;
+  transition:background .15s;min-width:64px;
+}
+.copy:hover{background:#002070}
+.copy.done{background:var(--ok)}
+.p-env{
+  padding:10px 18px;background:var(--navy-soft);
+  border-bottom:1px solid var(--line);
+  font-size:12px;font-weight:600;color:var(--navy);
+  line-height:1.5;
+}
+.p-env b{font-weight:800}
+.p-text{
+  padding:16px 18px;
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+  font-size:13px;line-height:1.7;color:var(--ink);
+  white-space:pre-wrap;word-break:break-word;
+  max-height:360px;overflow:auto;
+}
+
+/* AFTER */
+.after-methods{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:12px;margin-bottom:24px;
+}
+.after-method{
+  border:1px solid var(--line);border-radius:12px;
+  padding:20px 22px;background:#fff;
+}
+.after-badge{
+  display:inline-block;
+  font-size:10px;font-weight:800;letter-spacing:.1em;
+  padding:3px 10px;border-radius:999px;margin-bottom:10px;
+}
+.badge-a{background:var(--navy-soft);color:var(--navy);border:1px solid #D5E1F4}
+.badge-b{background:var(--warn-bg);color:var(--warn-ink);border:1px solid var(--warn-line)}
+.after-mtitle{font-size:16px;font-weight:800;color:var(--ink);margin-bottom:4px;letter-spacing:-.01em}
+.after-msub{font-size:13px;color:var(--sub);line-height:1.55;margin-bottom:14px}
+.after-steps-mini{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--text)}
+.after-steps-mini span{position:relative;padding-left:16px;line-height:1.5}
+.after-steps-mini span::before{
+  content:'›';position:absolute;left:4px;top:-1px;
+  color:var(--navy);font-weight:800;
+}
+
+.check-card{
+  border:1px solid var(--line);border-radius:12px;
+  padding:22px 24px;background:#fff;margin-bottom:12px;
+}
+.check-title{font-size:15px;font-weight:800;color:var(--ink);margin-bottom:12px;letter-spacing:-.01em}
+.check-list{display:flex;flex-direction:column;gap:8px}
+.check-item{
+  display:flex;gap:10px;align-items:flex-start;
+  font-size:13.5px;color:var(--text);line-height:1.6;
+}
+.check-item::before{
+  content:'✓';flex-shrink:0;color:var(--navy);
+  font-weight:900;margin-top:1px;
+}
+
+.warn-note{
+  border:1px solid var(--warn-line);background:var(--warn-bg);
+  border-radius:10px;padding:14px 18px;
+  font-size:13px;color:var(--warn-ink);line-height:1.6;
+}
+.warn-note b{font-weight:800}
+
+/* FOOT */
+.foot{
+  padding:32px 0 48px;text-align:center;
+  font-size:12px;color:var(--sub);line-height:1.7;
+}
+
+/* RESPONSIVE */
+@media(max-width:680px){
+  .nav-in{padding:0 18px}
+  .wrap{padding:0 18px}
+  .hero{padding:48px 0 32px}
+  .hero h1{font-size:24px}
+  .hero p{font-size:14px}
+  section{padding:48px 0}
+  .sec-title{font-size:22px}
+  .step{padding:22px 20px}
+  .step-title{font-size:17px}
+  .step-desc{font-size:14px}
+  .pt{font-size:13.5px}
+
+  .hero-meta{grid-template-columns:1fr}
+  .hm{border-right:none;border-bottom:1px solid var(--line)}
+  .hm:last-child{border-bottom:none}
+
+  .overview{grid-template-columns:1fr}
+  .ov{border-right:none;border-bottom:1px solid var(--line)}
+  .ov:last-child{border-bottom:none}
+  .ov-nm{font-size:12px}
+
+  .samples-grid{grid-template-columns:1fr;gap:10px}
+  .scene-featured{padding:20px}
+  .scene-title{font-size:16px}
+  .scene-sum{font-size:13px}
+  .after-methods{grid-template-columns:1fr}
+
+  .p-text{font-size:12.5px;padding:14px}
+  .nav-btn{padding:6px 8px;font-size:12px}
+  .brand{font-size:13px}
+}
+
+@media print{
+  .nav{display:none}
+  .prompt{display:block!important}
+  .p-text{max-height:none;overflow:visible}
+  body{background:#fff}
+  .step,.sample-card,.scene-featured,.after-method,.check-card,.scene-why{break-inside:avoid;page-break-inside:avoid}
+  section{padding:28px 0;border-bottom:1px solid var(--line)}
+  .hero{padding:24px 0}
+  @page{size:A4 portrait;margin:14mm 12mm 16mm}
+  html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-in">
+    <div class="brand">리더 AI 체험 가이드</div>
+    <div class="nav-btns">
+      <button class="nav-btn" onclick="goto('scenario')">시나리오</button>
+      <button class="nav-btn" onclick="goto('steps')">체험 단계</button>
+      <button class="nav-btn" onclick="goto('after')">공유 전 확인</button>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <div class="hero">
+    <div class="kit-series">외부 이슈 브리핑 체험</div>
+    <div class="hero-tag">EXECUTIVE MOBILE BRIEFING</div>
+    <h1>외부 기사·리포트를<br>임원용 모바일 브리핑으로</h1>
+    <p>공개 기사·리포트를 입력하면 AI가 사실관계와 시사점을 정리하고, 임원용 모바일 브리핑 HTML까지 빠르게 생성합니다.</p>
+
+    <div class="hero-meta">
+      <div class="hm">
+        <div class="hm-lbl">활용도구</div>
+        <div class="hm-val">Claude (필요시 Code · Design)</div>
+      </div>
+      <div class="hm">
+        <div class="hm-lbl">권장 상황</div>
+        <div class="hm-val">외부 기사·공개 리포트 경영층 공유</div>
+      </div>
+      <div class="hm">
+        <div class="hm-lbl">결과물</div>
+        <div class="hm-val">경영층 공유용 모바일 브리핑 HTML 시안</div>
+      </div>
+    </div>
+
+    <div class="overview">
+      <a href="#s1" class="ov"><div class="ov-num">STEP 1</div><div class="ov-nm">자료 입력 · 사실·시사점 정리</div></a>
+      <a href="#s2" class="ov"><div class="ov-num">STEP 2</div><div class="ov-nm">공유 문구 정리</div></a>
+      <a href="#s3" class="ov"><div class="ov-num">STEP 3</div><div class="ov-nm">모바일 HTML 생성</div></a>
+    </div>
+  </div>
+
+  <section id="scenario">
+    <div class="sec-tag">SCENARIO</div>
+    <h2 class="sec-title">이럴 때 바로 씁니다</h2>
+    <p class="sec-desc">외부에서 발생한 이슈를 <b>경영층·임원 공유용</b>으로 빠르게 전달해야 할 때 사용합니다.</p>
+
+    <div class="scene-main">
+      <div class="scene-featured">
+        <div class="scene-meta">
+          <span class="scene-badge">시연 상황</span>
+        </div>
+        <div class="scene-sum">대표이사 모바일 보고, 임원 간 공유, 회의 직전 정리처럼 외부 이슈를 짧고 빠르게 전달해야 할 때 바로 씁니다.</div>
+      </div>
+    </div>
+
+    <div class="scene-why">
+      <div class="scene-why-lbl">왜 CLAUDE인가</div>
+      <div class="scene-why-txt"><b>외부 공개자료이므로 사내 보안정책과 무관하며, 현재 Claude 계열의 성능이 상대적으로 가장 우수합니다.</b><br>아래의 체험은 GPT, Gemini, Copilot에서도 가능합니다.</div>
+    </div>
+
+    <div class="samples-label">외부이슈 입력 Sample</div>
+    <div class="samples-main">
+      <div class="sample-card featured">
+        <div class="sample-meta">
+          <span class="sample-badge badge-main">공식 리포트</span>
+          <span class="sample-src">Stanford HAI</span>
+        </div>
+        <div class="sample-title">The 2026 AI Index Report</div>
+        <div class="sample-sum">글로벌 AI 경쟁력·채택률·성능 격차·투자 흐름을 종합한 Stanford HAI의 연례 <b>리포트 원문</b>입니다.</div>
+        <div class="sample-tags">
+        </div>
+        <a class="sample-link" href="https://hai.stanford.edu/ai-index/2026-ai-index-report" target="_blank" rel="noopener noreferrer">리포트 열기 →</a>
+      </div>
+    </div>
+
+    <div class="samples-grid">
+      <div class="sample-card">
+        <div class="sample-meta">
+          <span class="sample-badge">국내 보도</span>
+          <span class="sample-src">연합뉴스</span>
+        </div>
+        <div class="sample-title">한국 AI 모델 경쟁력 3위…특허는 1위</div>
+        <div class="sample-sum">Stanford AI Index 2026 기준 수치 중심 해석. 국내 성과를 강하게 부각한 시각입니다.</div>
+        <a class="sample-link" href="https://www.yna.co.kr/view/AKR20260414061200017" target="_blank" rel="noopener noreferrer">기사 열기 →</a>
+      </div>
+      <div class="sample-card">
+        <div class="sample-meta">
+          <span class="sample-badge">국내 보도</span>
+          <span class="sample-src">조선일보</span>
+        </div>
+        <div class="sample-title">美·中 AI 모델 성능 격차 사실상 없어</div>
+        <div class="sample-sum">Stanford AI Index 2026을 근거로 미·중 최상위 모델 성능 격차가 거의 사라졌다는 분석. 글로벌 AI 패권 변화 관점입니다.</div>
+        <a class="sample-link" href="https://www.chosun.com/economy/tech_it/2026/04/15/2QAG6EW7HBAJTHOV7RWAWD4E5M/" target="_blank" rel="noopener noreferrer">기사 열기 →</a>
+      </div>
+      <div class="sample-card">
+        <div class="sample-meta">
+          <span class="sample-badge">국내 보도</span>
+          <span class="sample-src">ZDNet Korea</span>
+        </div>
+        <div class="sample-title">한국, 스탠퍼드 리포트 '주목할 AI' 3위</div>
+        <div class="sample-sum">Stanford AI Index 2026 순위를 정부·산업 정책 성과로 해석한 보도. 산업 기반·정책 관점의 시각입니다.</div>
+        <a class="sample-link" href="https://zdnet.co.kr/view/?no=20260414090356" target="_blank" rel="noopener noreferrer">기사 열기 →</a>
+      </div>
+    </div>
+
+    <div class="scene-bridge">위 리포트 원문 1건 + 국내 보도 3건을 AI에 붙여 넣고, 아래 3단계로 모바일 브리핑 초안을 만듭니다.</div>
+  </section>
+
+  <section id="steps">
+    <div class="sec-tag">STEP BY STEP</div>
+    <h2 class="sec-title">직접 체험</h2>
+    <p class="sec-desc">아래 <b>3단계</b>만 따라 하면 외부 이슈 모바일 브리핑 초안을 바로 만들 수 있습니다.</p>
+
+    <div class="steps">
+
+      <div class="step" id="s1">
+        <div class="step-head">
+          <div class="step-num">STEP 01</div>
+          <div class="step-tool">CLAUDE</div>
+          <div class="step-time">약 3분</div>
+        </div>
+        <h3 class="step-title">자료 입력 후 사실·시사점 한 번에 정리</h3>
+        <p class="step-desc"><b>입력</b> · 리포트·기사자료 원문 or 링크 / <b>출력</b> · 사실, 해석, 시사점, 판단 포인트</p>
+        <div class="points">
+          <div class="pt">공유대상이 가장 먼저 알아야 할 핵심 질문 3개를 먼저 고정</div>
+          <div class="pt">공식 자료로 확인되는 사실과 기사 해석을 분리</div>
+          <div class="pt">시사점은 기회·위협 각 1개, 판단 포인트 1개로 압축</div>
+        </div>
+        <button class="p-toggle" onclick="tgl(this)"><span class="lbl">프롬프트 보기</span><span class="arr">▼</span></button>
+        <div class="prompt">
+          <div class="p-head">
+            <span class="p-label">STEP 1 · 자료 입력 · 사실·시사점 정리</span>
+            <button class="copy" onclick="cp(this,'p1')">복사</button>
+          </div>
+          <div class="p-env">실행 환경 · <b>Claude</b>에 자료와 함께 입력</div>
+          <div class="p-text" id="p1">이번 자료는 단순 기사 요약이 아니라
+대표이사·임원 공유용 모바일 브리핑입니다.
+
+아래 자료를 확인한 뒤, 다음을 한 번에 정리해 주세요.
+
+1) 공유대상이 가장 먼저 알아야 할 핵심 질문 3개
+2) 사실 — 공식 자료로 바로 확인되는 것
+3) 해석 — 기사에서만 강조되는 시각
+4) 주의 문구 — 과장·단정으로 들릴 수 있는 표현
+5) 현대건설 시사점 — 기회 1 / 위협 1
+6) 판단 포인트 1개 — 지금 결정이 필요한 것
+
+원칙:
+- 숫자·시점·주체는 빠뜨리지 말 것
+- 시사점 뒤에는 근거가 되는 사실을 괄호로 표기
+- 기사 문장을 그대로 믿지 말고 공식 자료와 교차검증
+
+[배경]
+- 공유대상: (예: 대표이사 / 임원 공유방 / 사업부장)
+- 상황: (예: 선제 보고 / 회의 직전 / 주간 리딩)
+
+[자료]
+(여기에 기사·리포트·시장자료 본문을 붙여 넣기)</div>
+        </div>
+      </div>
+
+      <div class="step" id="s2">
+        <div class="step-head">
+          <div class="step-num">STEP 02</div>
+          <div class="step-tool">CLAUDE</div>
+          <div class="step-time">약 2분</div>
+        </div>
+        <h3 class="step-title">카톡 공유용 문구 압축</h3>
+        <p class="step-desc"><b>입력</b> · STEP 1 정리 결과 / <b>출력</b> · 모바일 한 화면용 카톡 문안</p>
+        <div class="points">
+          <div class="pt">한 줄 결론 → 핵심 사실 3개 → 시사점 2개 → 확인 요청</div>
+          <div class="pt">이모지·굵은 글씨·마크다운 사용 금지</div>
+          <div class="pt">전체 12줄 이내, 스크롤 없이 읽히는 분량</div>
+        </div>
+        <button class="p-toggle" onclick="tgl(this)"><span class="lbl">프롬프트 보기</span><span class="arr">▼</span></button>
+        <div class="prompt">
+          <div class="p-head">
+            <span class="p-label">STEP 2 · 카톡 공유 문안</span>
+            <button class="copy" onclick="cp(this,'p2')">복사</button>
+          </div>
+          <div class="p-env">실행 환경 · <b>Claude</b>에 이어서 입력</div>
+          <div class="p-text" id="p2">위 내용을 대표이사·임원 간 카톡 공유용 문구로 다시 써 주세요.
+
+형식:
+- 한 줄 결론 (25자 이내)
+- 핵심 사실 3개
+- 우리 회사 시사점 2개
+- 마지막 줄: "확인 요청:" 으로 판단 포인트 1개
+
+원칙:
+- 인사말·수식어 없이 바로 본론
+- 이모지·굵은 글씨·마크다운 금지
+- 전체 12줄 이내
+- 단정적 표현은 "~로 보임" 수준으로 완화</div>
+        </div>
+      </div>
+
+      <div class="step" id="s3">
+        <div class="step-head">
+          <div class="step-num">STEP 03</div>
+          <div class="step-tool">CLAUDE</div>
+          <div class="step-time">약 4분</div>
+        </div>
+        <h3 class="step-title">모바일 HTML 생성</h3>
+        <p class="step-desc"><b>입력</b> · STEP 1~2 내용 / <b>출력</b> · 단일 HTML 파일 (brief.html)</p>
+        <div class="points">
+          <div class="pt">한 번에 모바일 HTML 브리핑 결과물 생성</div>
+          <div class="pt">흰 배경·네이비 포인트·얇은 라인, 최대 폭 420px</div>
+        </div>
+        <div class="step-hint">원하는 결과가 있으면 참고 양식(샘플 HTML 또는 이미지)을 함께 붙여 주세요. 톤과 구조가 훨씬 빨리 맞춰집니다.</div>
+        <button class="p-toggle" onclick="tgl(this)"><span class="lbl">프롬프트 보기</span><span class="arr">▼</span></button>
+        <div class="prompt">
+          <div class="p-head">
+            <span class="p-label">STEP 3 · 모바일 HTML 생성</span>
+            <button class="copy" onclick="cp(this,'p3')">복사</button>
+          </div>
+          <div class="p-env">실행 환경 · <b>Claude Code</b> 또는 Claude 계열 도구에서 바로 HTML 생성</div>
+          <div class="p-text" id="p3">위 내용을 모바일에서 바로 읽히는 세로형 HTML 브리핑으로 한 번에 작성해 주세요.
+
+디자인 원칙:
+- 흰 배경 + 네이비(#003087) 포인트 + 얇은 회색 라인
+- 카드 구조 (한 줄 결론 / 핵심 사실 / 시사점 / 판단 포인트)
+- 폰트: Noto Sans KR
+- 외부 라이브러리 없이 단일 HTML 파일
+- 최대 폭 420px, 모바일 세로 우선
+- 파일명: brief.html
+
+본문 원칙:
+- 한 섹션에 메시지 하나
+- 담백한 보고 톤, 기계번역투 금지
+- 설명문 없이 최종 HTML 코드만 출력
+
+필요 시 아래 참고 양식을 기준으로 맞춰 주세요.
+[참고 양식]
+(여기에 참고할 샘플 HTML을 붙여 넣기)</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="after">
+    <div class="sec-tag">AFTER EXPORT</div>
+    <h2 class="sec-title">생성한 HTML 공유하는 법</h2>
+    <p class="sec-desc">파일을 그대로 보낼지, 웹에 올려 링크로 보낼지 두 가지 중 선택합니다.</p>
+
+    <div class="after-methods">
+      <div class="after-method">
+        <div class="after-badge badge-a">파일 공유</div>
+        <div class="after-mtitle">HTML 파일 그대로 전달</div>
+        <div class="after-msub">생성한 HTML 파일을 카카오톡·메일 등에 직접 공유</div>
+        <div class="after-steps-mini">
+          <span>Claude 결과 HTML을 <b>파일명.html</b>로 저장</span>
+          <span>카카오톡·메일에 파일 그대로 첨부</span>
+          <span>받는 사람은 파일을 다운로드한 뒤 모바일 웹브라우저(Chrome·Safari·Edge 등)로 열어 확인</span>
+          <span><b>웹브라우저로 열어야</b> 레이아웃이 안정적으로 보입니다</span>
+        </div>
+      </div>
+      <div class="after-method">
+        <div class="after-badge badge-b">링크 공유</div>
+        <div class="after-mtitle">GitHub 등 웹에 배포 후 링크 전달</div>
+        <div class="after-msub">HTML 파일을 웹에 올린 뒤 링크로 공유</div>
+        <div class="after-steps-mini">
+          <span><b>파일명.html</b>을 GitHub Pages 등 웹에 배포<br>(GitHub 배포 방법 추후 가이드 예정)</br></span>
+          <span>생성된 URL 확보</span>
+          <span>카카오톡·메일에는 파일 대신 <b>링크</b> 공유</span>
+          <span>받는 사람은 별도 다운로드 없이 브라우저에서 바로 확인</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="check-card">
+      <div class="check-title">공유 전 최종 확인</div>
+      <div class="check-list">
+        <div class="check-item">숫자·시점·주체(회사명·인물)가 원문과 일치하는지</div>
+        <div class="check-item">시사점에 추측이 사실처럼 섞여 있지 않은지</div>
+        <div class="check-item">판단 포인트가 실제 의사결정이 필요한 항목인지</div>
+        <div class="check-item">파일 공유 시 모바일 브라우저에서 정상적으로 열리는지 직접 확인</div>
+      </div>
+    </div>
+
+    <div class="warn-note">
+      <b>참고.</b> 외부 공개자료 기반 초안 생성용입니다. 내부 자료 등으로 보고서 생성 시에는 사내 Copilot을 활용하여 주시기 바랍니다 .
+    </div>
+  </section>
+
+  <div class="foot">
+    워크이노베이션센터 AI디자인랩<br>
+    현대건설 전략기획사업부
+  </div>
+</div>
+
+<script>
+function goto(id){document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'})}
+
+function tgl(btn){
+  const p = btn.nextElementSibling;
+  const open = p.classList.toggle('open');
+  btn.classList.toggle('open', open);
+  btn.querySelector('.lbl').textContent = open ? '프롬프트 닫기' : '프롬프트 보기';
+}
+
+function cp(btn, id){
+  const txt = document.getElementById(id).innerText;
+  const orig = btn.textContent;
+  const done = () => {
+    btn.textContent = '복사됨 ✓';
+    btn.classList.add('done');
+    setTimeout(() => { btn.textContent = orig; btn.classList.remove('done'); }, 1800);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(done).catch(fallback);
+  } else fallback();
+  function fallback(){
+    const t = document.createElement('textarea');
+    t.value = txt; document.body.appendChild(t);
+    t.select(); document.execCommand('copy'); document.body.removeChild(t);
+    done();
+  }
+}
+</script>
+
+</body>
+</html>
